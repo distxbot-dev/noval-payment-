@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAL STORE ALL PAYMENT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 50%, #1a5d3e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .payment-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .payment-title img {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+        }
+
+        .payment-title h2 {
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 50%, #1a5d3e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .payment-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .payment-details {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .payment-details p {
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #e0f7e9 0%, #a8e6cf 50%, #7bc5ac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .qris-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .qris-thumbnail {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 2px solid rgba(168, 230, 207, 0.5);
+        }
+
+        .qris-thumbnail:hover {
+            transform: scale(1.05);
+            border-color: rgba(168, 230, 207, 0.8);
+        }
+
+        /* Modal untuk QRIS */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            border: 3px solid rgba(168, 230, 207, 0.8);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #a8e6cf;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #7bc5ac;
+        }
+
+        .fee-list {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid rgba(168, 230, 207, 0.3);
+        }
+
+        .fee-list h2 {
+            margin-bottom: 15px;
+            text-align: center;
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 50%, #1a5d3e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, #e0f7e9 0%, #a8e6cf 50%, #7bc5ac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fee-item:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .copy-btn {
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Metode Pembayaran</h1>
+    
+    <div class="container">
+        <!-- Dana -->
+        <div class="payment-method">
+            <div class="payment-title">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="Dana">
+                <h2>Dana</h2>
+            </div>
+            <div class="payment-info">
+                <div class="payment-details">
+                    <p><strong>Nomor:</strong> 085718071186</p>
+                    <p><strong>A.N:</strong> SRI</p>
+                </div>
+                <button class="copy-btn" data-number="085718071186">Salin Nomor</button>
+            </div>
+        </div>
+        
+        <!-- QRIS -->
+        <div class="payment-method">
+            <div class="payment-title">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QRIS">
+                <h2>QRIS</h2>
+            </div>
+            <div class="payment-info">
+                <div class="payment-details">
+                    <p>Scan kode QRIS berikut untuk pembayaran</p>
+                </div>
+            </div>
+            <div class="qris-container">
+                <img src="https://files.catbox.moe/n3les3.jpg" alt="QR Code" class="qris-thumbnail" id="qrisThumbnail">
+            </div>
+        </div>
+        
+        <!-- Modal QRIS -->
+        <div id="qrisModal" class="modal">
+            <span class="close">&times;</span>
+            <img class="modal-content" id="qrisFullSize" src="https://files.catbox.moe/n3les3.jpg" alt="QR Code Full Size">
+        </div>
+        
+        <!-- Daftar Fee -->
+        <div class="fee-list">
+            <h2>List Fee Mc By Noval</h2>
+            <div class="fee-item">
+                <span>1-30k</span>
+                <span>= 1k</span>
+            </div>
+            <div class="fee-item">
+                <span>30-50k</span>
+                <span>= 2k</span>
+            </div>
+            <div class="fee-item">
+                <span>50-80k</span>
+                <span>= 3k</span>
+            </div>
+            <div class="fee-item">
+                <span>80-100k</span>
+                <span>= 4k</span>
+            </div>
+            <div class="fee-item">
+                <span>100-200k</span>
+                <span>= 5k</span>
+            </div>
+            <div class="fee-item">
+                <span>200-300k</span>
+                <span>= 6k</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin nomor ke clipboard
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                navigator.clipboard.writeText(number).then(() => {
+                    // Ubah teks tombol sementara
+                    const originalText = this.textContent;
+                    this.textContent = 'Kesalin, lanjut bayar ke noval';
+                    this.style.background = 'linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%)';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Ga kesalin, salin manual aja: ', err);
+                });
+            });
+        });
+
+        // Fungsi untuk modal QRIS
+        const modal = document.getElementById('qrisModal');
+        const qrisThumbnail = document.getElementById('qrisThumbnail');
+        const qrisFullSize = document.getElementById('qrisFullSize');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        // Buka modal saat thumbnail QRIS diklik
+        qrisThumbnail.onclick = function() {
+            modal.style.display = 'flex';
+        }
+
+        // Tutup modal saat tombol close diklik
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        // Tutup modal saat area di luar gambar diklik
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
